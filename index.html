@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Radiology Exam Prep - 100 Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .question-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .selected {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border-color: #1d4ed8;
+        }
+        .correct-answer { 
+            background: linear-gradient(135deg, #10b981, #059669); 
+            color: white;
+        }
+        .wrong-answer { 
+            background: linear-gradient(135deg, #ef4444, #dc2626); 
+            color: white;
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        .section-badge {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        .section-progress {
+            height: 4px;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🩻 Complete Radiology Exam Prep</h1>
+            <p class="text-lg text-gray-600">100 Questions - AIIMS & RRB Preparation</p>
+            
+            <!-- Creator Credits -->
+            <div class="mt-6 bg-gradient-to-r from-purple-100 to-blue-100 rounded-2xl p-6 max-w-2xl mx-auto border border-purple-200">
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-1">Created by</p>
+                    <p class="font-bold text-gray-800">Soumya Prakash Sarangi</p>
+                    <p class="text-sm text-purple-600 font-medium">Radiographer, VSS Medical College</p>
+                </div>
+            </div>
+            
+            <!-- Overall Progress -->
+            <div class="mt-4 bg-white rounded-full p-1 shadow-lg inline-block w-96 max-w-full">
+                <div class="bg-gradient-to-r from-purple-500 to-blue-500 h-4 rounded-full progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+            <p class="text-sm text-gray-500 mt-2">Question <span id="currentQ">1</span> of <span id="totalQ">100</span></p>
+            
+            <!-- Section Progress -->
+            <div class="mt-6 grid grid-cols-2 md:grid-cols-5 gap-2 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <div class="text-xs font-medium text-gray-600 mb-1">Anatomy</div>
+                    <div class="bg-gray-200 rounded-full h-2">
+                        <div class="bg-blue-500 h-2 rounded-full section-progress" id="section1Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1"><span id="section1Count">0</span>/20</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-xs font-medium text-gray-600 mb-1">Physics</div>
+                    <div class="bg-gray-200 rounded-full h-2">
+                        <div class="bg-red-500 h-2 rounded-full section-progress" id="section2Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1"><span id="section2Count">0</span>/20</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-xs font-medium text-gray-600 mb-1">Techniques</div>
+                    <div class="bg-gray-200 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full section-progress" id="section3Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1"><span id="section3Count">0</span>/20</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-xs font-medium text-gray-600 mb-1">CT/MRI</div>
+                    <div class="bg-gray-200 rounded-full h-2">
+                        <div class="bg-purple-500 h-2 rounded-full section-progress" id="section4Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1"><span id="section4Count">0</span>/20</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-xs font-medium text-gray-600 mb-1">Pathology</div>
+                    <div class="bg-gray-200 rounded-full h-2">
+                        <div class="bg-orange-500 h-2 rounded-full section-progress" id="section5Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1"><span id="section5Count">0</span>/20</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="question-card bg-white rounded-2xl p-8 mb-6" id="quizCard">
+            <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <span class="section-badge text-white px-4 py-2 rounded-full text-sm font-medium" id="sectionTag">Radiographic Anatomy</span>
+                <div class="flex items-center gap-4">
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Q<span id="questionNum">1</span></span>
+                    <span class="text-sm text-gray-500">⏱️ <span id="timeElapsed">00:00</span></span>
+                </div>
+            </div>
+            
+            <h2 class="text-xl font-semibold text-gray-800 mb-6 leading-relaxed" id="questionText">
+                Loading question...
+            </h2>
+            
+            <div class="space-y-3" id="optionsContainer">
+                <!-- Options will be populated here -->
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <button class="px-6 py-3 bg-gray-300 text-gray-700 rounded-xl font-medium hover:bg-gray-400 transition-colors" onclick="previousQuestion()" id="prevBtn" disabled>
+                    ← Previous
+                </button>
+                <div class="text-center">
+                    <div class="text-sm text-gray-500 mb-1">
+                        <span id="answeredCount">0</span> of 100 answered
+                    </div>
+                    <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm hover:bg-blue-200 transition-colors" onclick="showQuestionGrid()">
+                        📋 Question Grid
+                    </button>
+                </div>
+                <button class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors" onclick="nextQuestion()" id="nextBtn">
+                    Next →
+                </button>
+            </div>
+        </div>
+
+        <!-- Question Grid Modal -->
+        <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-50" id="questionGridModal">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-2xl p-6 max-w-4xl w-full max-h-[80vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Question Navigation</h3>
+                        <button class="text-gray-500 hover:text-gray-700 text-2xl" onclick="hideQuestionGrid()">×</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-6" id="questionGridContainer">
+                        <!-- Question grid will be populated here -->
+                    </div>
+                    
+                    <div class="flex justify-center gap-6 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-green-500 rounded"></div>
+                            <span>Answered</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-blue-500 rounded"></div>
+                            <span>Current</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-gray-300 rounded"></div>
+                            <span>Not Answered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="bg-white rounded-2xl p-8 hidden" id="resultsPanel">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">🎉 Quiz Complete!</h2>
+                <div class="text-7xl font-bold text-indigo-600 mb-4" id="finalScore">0/100</div>
+                <p class="text-xl text-gray-600 mb-2" id="scoreMessage">Review your performance below</p>
+                <p class="text-sm text-gray-500">Time taken: <span id="totalTime">00:00</span></p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 mb-8">
+                    <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+                        <div class="text-4xl font-bold text-green-600" id="correctCount">0</div>
+                        <div class="text-green-700 font-medium">Correct</div>
+                    </div>
+                    <div class="bg-red-50 p-6 rounded-xl border border-red-200">
+                        <div class="text-4xl font-bold text-red-600" id="wrongCount">0</div>
+                        <div class="text-red-700 font-medium">Wrong</div>
+                    </div>
+                    <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-200">
+                        <div class="text-4xl font-bold text-indigo-600" id="percentageScore">0%</div>
+                        <div class="text-indigo-700 font-medium">Score</div>
+                    </div>
+                    <div class="bg-yellow-50 p-6 rounded-xl border border-yellow-200">
+                        <div class="text-4xl font-bold text-yellow-600" id="gradeDisplay">F</div>
+                        <div class="text-yellow-700 font-medium">Grade</div>
+                    </div>
+                </div>
+
+                <!-- Section-wise Performance -->
+                <div class="bg-gray-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">📊 Section-wise Performance</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4" id="sectionPerformance">
+                        <!-- Section performance will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="mb-8">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-4">
+                    <h3 class="text-2xl font-bold text-gray-800">📝 Detailed Review</h3>
+                    <div class="flex gap-2">
+                        <button class="px-4 py-2 bg-red-100 text-red-700 rounded-lg text-sm hover:bg-red-200 transition-colors" onclick="showWrongAnswers()">
+                            Show Wrong Only
+                        </button>
+                        <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm hover:bg-blue-200 transition-colors" onclick="showAllAnswers()">
+                            Show All
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-4 max-h-96 overflow-y-auto" id="detailedResults">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+
+            <div class="text-center flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors" onclick="restartQuiz()">
+                    🔄 Restart Quiz
+                </button>
+                <button class="px-8 py-3 bg-green-600 text-white rounded-xl font-medium hover:bg-green-700 transition-colors" onclick="downloadResults()">
+                    📥 Download Results
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="mt-12 text-center py-6 border-t border-gray-200">
+            <p class="text-sm text-gray-600">Made with ❤️ by <span class="font-semibold text-gray-800">Soumya Prakash Sarangi</span></p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Radiographic Anatomy (20 questions)
+            {
+                section: "Radiographic Anatomy",
+                question: "Which anatomical structure is best demonstrated in a lateral chest X-ray for assessing cardiac size?",
+                options: ["A) Left atrial appendage", "B) Left ventricular posterior wall", "C) Right ventricular outflow tract", "D) Interventricular septum"],
+                correct: 1,
+                explanation: "The left ventricular posterior wall is clearly visible in lateral chest X-rays and is crucial for cardiac size assessment."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "In a PA chest X-ray, which structure forms the right heart border?",
+                options: ["A) Right ventricle", "B) Right atrium", "C) Superior vena cava", "D) Ascending aorta"],
+                correct: 1,
+                explanation: "The right atrium forms the right heart border in a PA chest X-ray."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The scaphoid bone is located in which part of the wrist?",
+                options: ["A) Proximal row, radial side", "B) Proximal row, ulnar side", "C) Distal row, radial side", "D) Distal row, ulnar side"],
+                correct: 0,
+                explanation: "The scaphoid bone is located in the proximal row of carpal bones on the radial (thumb) side."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "Which vertebral level corresponds to the bifurcation of the trachea?",
+                options: ["A) T3", "B) T4", "C) T5", "D) T6"],
+                correct: 2,
+                explanation: "The tracheal bifurcation (carina) occurs at the level of T5 vertebra or the sternal angle."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The posterior fat pad sign in elbow X-ray indicates:",
+                options: ["A) Normal finding", "B) Joint effusion", "C) Fracture", "D) Dislocation"],
+                correct: 1,
+                explanation: "The posterior fat pad sign indicates joint effusion and is always abnormal when visible."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "Which bone forms the medial malleolus?",
+                options: ["A) Fibula", "B) Tibia", "C) Talus", "D) Calcaneus"],
+                correct: 1,
+                explanation: "The medial malleolus is formed by the distal end of the tibia."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The atlantoaxial joint is between which vertebrae?",
+                options: ["A) C1-C2", "B) C2-C3", "C) Occiput-C1", "D) C7-T1"],
+                correct: 0,
+                explanation: "The atlantoaxial joint is between C1 (atlas) and C2 (axis) vertebrae."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "In skull X-ray, the lambda represents:",
+                options: ["A) Junction of frontal and parietal bones", "B) Junction of parietal and occipital bones", "C) Junction of temporal and parietal bones", "D) Junction of frontal bones"],
+                correct: 1,
+                explanation: "Lambda is the junction point where the parietal and occipital bones meet."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The coracoid process belongs to which bone?",
+                options: ["A) Clavicle", "B) Humerus", "C) Scapula", "D) Sternum"],
+                correct: 2,
+                explanation: "The coracoid process is a bony projection from the scapula."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "Which structure forms the left heart border in PA chest X-ray?",
+                options: ["A) Left atrium", "B) Left ventricle", "C) Pulmonary artery", "D) Aortic arch"],
+                correct: 1,
+                explanation: "The left ventricle forms the left heart border in PA chest X-ray."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The sacroiliac joints are best demonstrated in which projection?",
+                options: ["A) AP", "B) Lateral", "C) Oblique", "D) Axial"],
+                correct: 2,
+                explanation: "Oblique projections (25-30 degrees) best demonstrate the sacroiliac joints."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "Which rib typically overlies the clavicle in a standard chest X-ray?",
+                options: ["A) 1st rib", "B) 2nd rib", "C) 3rd rib", "D) 4th rib"],
+                correct: 0,
+                explanation: "The first rib typically overlies the clavicle in standard chest X-rays."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The odontoid process (dens) belongs to which vertebra?",
+                options: ["A) C1", "B) C2", "C) C3", "D) C7"],
+                correct: 1,
+                explanation: "The odontoid process (dens) is part of the C2 vertebra (axis)."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "In lateral skull X-ray, the sella turcica houses which structure?",
+                options: ["A) Pineal gland", "B) Pituitary gland", "C) Hypothalamus", "D) Brainstem"],
+                correct: 1,
+                explanation: "The sella turcica is a bony depression that houses the pituitary gland."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "Which carpal bone is most commonly fractured?",
+                options: ["A) Lunate", "B) Capitate", "C) Scaphoid", "D) Triquetrum"],
+                correct: 2,
+                explanation: "The scaphoid is the most commonly fractured carpal bone."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The greater trochanter belongs to which bone?",
+                options: ["A) Tibia", "B) Fibula", "C) Femur", "D) Pelvis"],
+                correct: 2,
+                explanation: "The greater trochanter is a bony prominence on the proximal femur."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "Which structure forms the floor of the orbit?",
+                options: ["A) Frontal bone", "B) Maxilla", "C) Zygomatic bone", "D) Ethmoid bone"],
+                correct: 1,
+                explanation: "The maxilla forms the floor of the orbit."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The navicular bone is located in which part of the body?",
+                options: ["A) Wrist", "B) Foot", "C) Both wrist and foot", "D) Spine"],
+                correct: 2,
+                explanation: "There are navicular bones in both the wrist (scaphoid) and foot."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "Which projection best demonstrates the intercondylar fossa of the femur?",
+                options: ["A) AP", "B) Lateral", "C) Tunnel view", "D) Oblique"],
+                correct: 2,
+                explanation: "The tunnel view (intercondylar notch view) best demonstrates the intercondylar fossa."
+            },
+            {
+                section: "Radiographic Anatomy",
+                question: "The mastoid air cells are part of which bone?",
+                options: ["A) Frontal", "B) Parietal", "C) Temporal", "D) Occipital"],
+                correct: 2,
+                explanation: "The mastoid air cells are located within the temporal bone."
+            },
+
+            // Radiation Physics & Protection (20 questions)
+            {
+                section: "Radiation Physics & Protection",
+                question: "What is the half-value layer (HVL) of a 100 kVp X-ray beam in aluminum?",
+                options: ["A) 2.5 mm Al", "B) 4.0 mm Al", "C) 6.5 mm Al", "D) 8.0 mm Al"],
+                correct: 1,
+                explanation: "The half-value layer for a 100 kVp X-ray beam is approximately 4.0 mm of aluminum."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "According to ICRP recommendations, what is the annual dose limit for the lens of the eye for radiation workers?",
+                options: ["A) 15 mSv", "B) 20 mSv", "C) 150 mSv", "D) 500 mSv"],
+                correct: 1,
+                explanation: "The annual dose limit for the lens of the eye for radiation workers is 20 mSv per year."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "Which interaction predominates in the diagnostic X-ray energy range?",
+                options: ["A) Photoelectric effect", "B) Compton scattering", "C) Pair production", "D) Coherent scattering"],
+                correct: 1,
+                explanation: "Compton scattering predominates in the diagnostic X-ray energy range for soft tissues."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The unit of exposure is:",
+                options: ["A) Gray (Gy)", "B) Sievert (Sv)", "C) Coulomb per kilogram (C/kg)", "D) Becquerel (Bq)"],
+                correct: 2,
+                explanation: "The SI unit of exposure is coulomb per kilogram (C/kg)."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "What is the atomic number of tungsten used in X-ray tube targets?",
+                options: ["A) 72", "B) 74", "C) 76", "D) 78"],
+                correct: 1,
+                explanation: "Tungsten has an atomic number of 74, making it ideal for X-ray production."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The minimum thickness of lead equivalent for protective aprons is:",
+                options: ["A) 0.25 mm Pb", "B) 0.5 mm Pb", "C) 0.75 mm Pb", "D) 1.0 mm Pb"],
+                correct: 1,
+                explanation: "The minimum lead equivalent for protective aprons is 0.5 mm Pb."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "Which factor has the greatest effect on patient dose?",
+                options: ["A) kVp", "B) mAs", "C) Filtration", "D) Collimation"],
+                correct: 1,
+                explanation: "mAs has the greatest direct effect on patient dose as it controls the quantity of X-rays."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The characteristic X-rays of tungsten have energies of approximately:",
+                options: ["A) 59 and 67 keV", "B) 59 and 69 keV", "C) 57 and 69 keV", "D) 61 and 69 keV"],
+                correct: 1,
+                explanation: "Tungsten characteristic X-rays have energies of approximately 59 and 69 keV."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "What is the annual dose limit for members of the public?",
+                options: ["A) 1 mSv", "B) 5 mSv", "C) 10 mSv", "D) 20 mSv"],
+                correct: 0,
+                explanation: "The annual dose limit for members of the public is 1 mSv."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The inverse square law states that intensity is inversely proportional to:",
+                options: ["A) Distance", "B) Square of distance", "C) Square root of distance", "D) Cube of distance"],
+                correct: 1,
+                explanation: "The inverse square law states that intensity is inversely proportional to the square of the distance."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "Which material is most effective for X-ray shielding?",
+                options: ["A) Aluminum", "B) Copper", "C) Lead", "D) Iron"],
+                correct: 2,
+                explanation: "Lead is most effective for X-ray shielding due to its high atomic number and density."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The quality of an X-ray beam is determined by:",
+                options: ["A) mAs", "B) kVp", "C) Filtration", "D) Both B and C"],
+                correct: 3,
+                explanation: "X-ray beam quality is determined by both kVp and filtration."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "What does ALARA stand for?",
+                options: ["A) As Low As Reasonably Achievable", "B) Always Low And Reduced Amount", "C) All Limits Are Reasonably Applied", "D) Advanced Low And Reduced Activity"],
+                correct: 0,
+                explanation: "ALARA stands for 'As Low As Reasonably Achievable' - a fundamental radiation protection principle."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The heel effect is more pronounced at:",
+                options: ["A) Cathode end", "B) Anode end", "C) Center of beam", "D) Equally throughout"],
+                correct: 1,
+                explanation: "The heel effect causes reduced intensity at the anode end of the X-ray beam."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "Which interaction produces scatter radiation?",
+                options: ["A) Photoelectric effect", "B) Compton scattering", "C) Pair production", "D) Coherent scattering"],
+                correct: 1,
+                explanation: "Compton scattering produces scatter radiation that can fog the image."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The effective dose limit for pregnant radiation workers is:",
+                options: ["A) 1 mSv", "B) 2 mSv", "C) 5 mSv", "D) 10 mSv"],
+                correct: 1,
+                explanation: "The effective dose limit for pregnant radiation workers is 2 mSv for the entire pregnancy."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "Which filter is commonly used in mammography?",
+                options: ["A) Aluminum", "B) Copper", "C) Molybdenum", "D) Tungsten"],
+                correct: 2,
+                explanation: "Molybdenum filters are commonly used in mammography for optimal contrast."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The photoelectric effect is more likely to occur with:",
+                options: ["A) Low energy photons", "B) High energy photons", "C) High atomic number materials", "D) Both A and C"],
+                correct: 3,
+                explanation: "Photoelectric effect is more likely with low energy photons and high atomic number materials."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "What is the minimum source-to-skin distance for mobile X-ray units?",
+                options: ["A) 20 cm", "B) 30 cm", "C) 38 cm", "D) 50 cm"],
+                correct: 1,
+                explanation: "The minimum source-to-skin distance for mobile X-ray units is 30 cm."
+            },
+            {
+                section: "Radiation Physics & Protection",
+                question: "The unit of radioactivity is:",
+                options: ["A) Gray (Gy)", "B) Sievert (Sv)", "C) Becquerel (Bq)", "D) Coulomb (C)"],
+                correct: 2,
+                explanation: "The SI unit of radioactivity is Becquerel (Bq)."
+            },
+
+            // Imaging Techniques & Positioning (20 questions)
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "For an AP pelvis X-ray, what should be the degree of internal rotation of the feet?",
+                options: ["A) 10-15 degrees", "B) 15-20 degrees", "C) 20-25 degrees", "D) 25-30 degrees"],
+                correct: 1,
+                explanation: "For AP pelvis X-ray, the feet should be internally rotated 15-20 degrees."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "In lateral lumbar spine positioning, the central ray should be directed to:",
+                options: ["A) L2 vertebral body", "B) L3 vertebral body", "C) L4 vertebral body", "D) L5 vertebral body"],
+                correct: 1,
+                explanation: "For lateral lumbar spine, the central ray is directed to L3 vertebral body."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The standard SID for chest X-ray is:",
+                options: ["A) 100 cm", "B) 150 cm", "C) 180 cm", "D) 200 cm"],
+                correct: 2,
+                explanation: "The standard SID for chest X-ray is 180 cm to minimize magnification."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "For lateral cervical spine, the central ray is angled:",
+                options: ["A) 0 degrees", "B) 5 degrees caudal", "C) 15 degrees cephalic", "D) 15 degrees caudal"],
+                correct: 3,
+                explanation: "For lateral cervical spine, the central ray is angled 15 degrees caudal."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "In PA chest X-ray, the patient's hands should be positioned:",
+                options: ["A) At sides", "B) On hips", "C) Above head", "D) Crossed on chest"],
+                correct: 1,
+                explanation: "Hands should be placed on hips to move scapulae away from lung fields."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The Waters projection is used to demonstrate:",
+                options: ["A) Frontal sinuses", "B) Maxillary sinuses", "C) Ethmoid sinuses", "D) Sphenoid sinuses"],
+                correct: 1,
+                explanation: "The Waters projection is specifically designed to demonstrate maxillary sinuses."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "For AP shoulder X-ray, the arm should be:",
+                options: ["A) In internal rotation", "B) In external rotation", "C) Abducted 90 degrees", "D) Flexed at elbow"],
+                correct: 1,
+                explanation: "For AP shoulder, the arm should be in external rotation to profile the greater tuberosity."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The central ray for AP knee should be directed:",
+                options: ["A) Perpendicular to film", "B) 5 degrees cephalic", "C) 5 degrees caudal", "D) 10 degrees cephalic"],
+                correct: 1,
+                explanation: "For AP knee, the central ray should be angled 5 degrees cephalic."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "In lateral ankle positioning, the central ray is directed to:",
+                options: ["A) Lateral malleolus", "B) Medial malleolus", "C) Talus", "D) Calcaneus"],
+                correct: 0,
+                explanation: "For lateral ankle, the central ray is directed to the lateral malleolus."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The Towne projection demonstrates:",
+                options: ["A) Facial bones", "B) Occipital bone", "C) Temporal bones", "D) Frontal bone"],
+                correct: 1,
+                explanation: "The Towne projection is used to demonstrate the occipital bone and foramen magnum."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "For lateral wrist X-ray, the wrist should be positioned in:",
+                options: ["A) Pronation", "B) Supination", "C) True lateral", "D) Oblique"],
+                correct: 2,
+                explanation: "For lateral wrist, the wrist should be positioned in true lateral position."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The swimmer's projection is used for:",
+                options: ["A) Shoulder joint", "B) Cervicothoracic junction", "C) Thoracic spine", "D) Sternum"],
+                correct: 1,
+                explanation: "The swimmer's projection is used to visualize the cervicothoracic junction (C7-T1)."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "In AP hip X-ray, the leg should be:",
+                options: ["A) Externally rotated", "B) Internally rotated", "C) In neutral position", "D) Abducted"],
+                correct: 1,
+                explanation: "For AP hip, the leg should be internally rotated 15-20 degrees."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The central ray for PA hand should be directed to:",
+                options: ["A) 2nd MCP joint", "B) 3rd MCP joint", "C) 4th MCP joint", "D) 5th MCP joint"],
+                correct: 1,
+                explanation: "For PA hand, the central ray is directed to the 3rd MCP joint."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "For lateral elbow, the elbow should be flexed at:",
+                options: ["A) 45 degrees", "B) 60 degrees", "C) 90 degrees", "D) 120 degrees"],
+                correct: 2,
+                explanation: "For lateral elbow, the elbow should be flexed at 90 degrees."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The mortise view of the ankle requires:",
+                options: ["A) 15 degrees internal rotation", "B) 15 degrees external rotation", "C) 30 degrees internal rotation", "D) No rotation"],
+                correct: 0,
+                explanation: "The mortise view requires 15 degrees internal rotation to open the ankle mortise."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "For AP thoracic spine, the central ray is directed to:",
+                options: ["A) T5", "B) T7", "C) T9", "D) T12"],
+                correct: 1,
+                explanation: "For AP thoracic spine, the central ray is directed to T7."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The scaphoid view requires the wrist to be positioned in:",
+                options: ["A) Radial deviation", "B) Ulnar deviation", "C) Neutral position", "D) Flexion"],
+                correct: 1,
+                explanation: "The scaphoid view requires ulnar deviation to elongate the scaphoid bone."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "For lateral skull X-ray, the central ray is directed to:",
+                options: ["A) Glabella", "B) External auditory meatus", "C) 2 inches above EAM", "D) Nasion"],
+                correct: 2,
+                explanation: "For lateral skull, the central ray is directed 2 inches above the external auditory meatus."
+            },
+            {
+                section: "Imaging Techniques & Positioning",
+                question: "The frog-leg lateral hip position requires the hip to be:",
+                options: ["A) Flexed and abducted", "B) Extended and adducted", "C) Flexed and adducted", "D) Extended and abducted"],
+                correct: 0,
+                explanation: "The frog-leg lateral requires the hip to be flexed and abducted."
+            },
+
+            // Cross-sectional Imaging (CT/MRI) (20 questions)
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "In CT imaging, what Hounsfield Unit (HU) value typically represents acute hemorrhage?",
+                options: ["A) 0 to 20 HU", "B) 40 to 80 HU", "C) 80 to 100 HU", "D) 100 to 120 HU"],
+                correct: 1,
+                explanation: "Acute hemorrhage typically appears hyperdense on CT with HU values of 40-80."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which MRI sequence is most sensitive for detecting acute cerebral infarction?",
+                options: ["A) T1-weighted imaging", "B) T2-weighted imaging", "C) FLAIR imaging", "D) Diffusion-weighted imaging (DWI)"],
+                correct: 3,
+                explanation: "DWI is most sensitive for detecting acute cerebral infarction within minutes of onset."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "What is the typical HU value for water in CT?",
+                options: ["A) -1000 HU", "B) 0 HU", "C) +20 HU", "D) +40 HU"],
+                correct: 1,
+                explanation: "Water has a Hounsfield Unit value of 0 HU by definition."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which contrast agent is commonly used in MRI?",
+                options: ["A) Iodinated contrast", "B) Barium sulfate", "C) Gadolinium", "D) Air"],
+                correct: 2,
+                explanation: "Gadolinium-based contrast agents are commonly used in MRI."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "The CT number for air is approximately:",
+                options: ["A) -1000 HU", "B) -500 HU", "C) 0 HU", "D) +1000 HU"],
+                correct: 0,
+                explanation: "Air has a CT number of approximately -1000 HU."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which MRI sequence shows CSF as bright (hyperintense)?",
+                options: ["A) T1-weighted", "B) T2-weighted", "C) FLAIR", "D) T1 with contrast"],
+                correct: 1,
+                explanation: "T2-weighted images show CSF as bright (hyperintense)."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "What does FLAIR stand for in MRI?",
+                options: ["A) Fast Low Angle Inversion Recovery", "B) Fluid Attenuated Inversion Recovery", "C) Fast Large Area Imaging Recovery", "D) Fluid Aligned Inversion Recovery"],
+                correct: 1,
+                explanation: "FLAIR stands for Fluid Attenuated Inversion Recovery."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "The typical slice thickness for brain CT is:",
+                options: ["A) 1-2 mm", "B) 3-5 mm", "C) 8-10 mm", "D) 15-20 mm"],
+                correct: 1,
+                explanation: "Brain CT typically uses slice thickness of 3-5 mm."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which structure appears brightest on T1-weighted MRI?",
+                options: ["A) CSF", "B) Fat", "C) Muscle", "D) Bone"],
+                correct: 1,
+                explanation: "Fat appears brightest (hyperintense) on T1-weighted MRI."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "What is the main advantage of helical (spiral) CT?",
+                options: ["A) Better contrast resolution", "B) Faster scanning", "C) Lower radiation dose", "D) Better spatial resolution"],
+                correct: 1,
+                explanation: "Helical CT allows for faster scanning with continuous data acquisition."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "The term 'window' in CT refers to:",
+                options: ["A) Scan field of view", "B) Display contrast and brightness", "C) Patient positioning", "D) Reconstruction algorithm"],
+                correct: 1,
+                explanation: "Window refers to the display contrast and brightness settings in CT."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which MRI sequence is best for detecting hemorrhage?",
+                options: ["A) T1-weighted", "B) T2-weighted", "C) Gradient echo", "D) FLAIR"],
+                correct: 2,
+                explanation: "Gradient echo sequences are most sensitive for detecting hemorrhage due to susceptibility effects."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "What does DWI measure in MRI?",
+                options: ["A) Blood flow", "B) Water diffusion", "C) Tissue perfusion", "D) Metabolic activity"],
+                correct: 1,
+                explanation: "DWI (Diffusion-weighted imaging) measures the random motion of water molecules."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "The typical field strength for clinical MRI is:",
+                options: ["A) 0.5 Tesla", "B) 1.5 Tesla", "C) 3.0 Tesla", "D) Both B and C"],
+                correct: 3,
+                explanation: "Both 1.5T and 3.0T are commonly used field strengths for clinical MRI."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which CT reconstruction algorithm provides the sharpest images?",
+                options: ["A) Smooth algorithm", "B) Standard algorithm", "C) Bone algorithm", "D) Soft tissue algorithm"],
+                correct: 2,
+                explanation: "Bone algorithm provides the sharpest images with enhanced edge definition."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "What is the typical HU value for bone in CT?",
+                options: ["A) 0-50 HU", "B) 100-300 HU", "C) 400-1000 HU", "D) 1000+ HU"],
+                correct: 3,
+                explanation: "Bone typically has HU values of 1000+ HU, depending on density."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which MRI sequence suppresses fat signal?",
+                options: ["A) T1-weighted", "B) T2-weighted", "C) STIR", "D) Proton density"],
+                correct: 2,
+                explanation: "STIR (Short Tau Inversion Recovery) suppresses fat signal."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "The pitch in helical CT refers to:",
+                options: ["A) Table movement per rotation", "B) Slice thickness", "C) Reconstruction interval", "D) Scan time"],
+                correct: 0,
+                explanation: "Pitch refers to the table movement per gantry rotation in helical CT."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "Which structure is best evaluated with MR angiography?",
+                options: ["A) Bone", "B) Soft tissue", "C) Blood vessels", "D) Air spaces"],
+                correct: 2,
+                explanation: "MR angiography is specifically designed to evaluate blood vessels."
+            },
+            {
+                section: "Cross-sectional Imaging (CT/MRI)",
+                question: "What is the main contraindication for gadolinium contrast?",
+                options: ["A) Pregnancy", "B) Severe renal impairment", "C) Diabetes", "D) Hypertension"],
+                correct: 1,
+                explanation: "Severe renal impairment is the main contraindication due to risk of nephrogenic systemic fibrosis."
+            },
+
+            // Pathology & Image Interpretation (20 questions)
+            {
+                section: "Pathology & Image Interpretation",
+                question: "What is the most common cause of pneumoperitoneum?",
+                options: ["A) Perforated peptic ulcer", "B) Bowel obstruction", "C) Recent abdominal surgery", "D) Inflammatory bowel disease"],
+                correct: 2,
+                explanation: "Recent abdominal surgery is the most common cause of pneumoperitoneum."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "In chest X-ray, the 'silhouette sign' indicates:",
+                options: ["A) Pleural effusion", "B) Pneumothorax", "C) Loss of normal anatomical borders", "D) Mediastinal shift"],
+                correct: 2,
+                explanation: "The silhouette sign refers to loss of normal anatomical borders when structures of similar density are in contact."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A 'sail sign' on chest X-ray indicates:",
+                options: ["A) Pneumothorax", "B) Thymic enlargement", "C) Pleural effusion", "D) Pneumonia"],
+                correct: 1,
+                explanation: "The sail sign indicates thymic enlargement in pediatric chest X-rays."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "Which sign indicates small bowel obstruction?",
+                options: ["A) Coffee bean sign", "B) String of pearls sign", "C) Target sign", "D) Crescent sign"],
+                correct: 1,
+                explanation: "The string of pearls sign indicates small bowel obstruction with air-fluid levels."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'bat wing' appearance on chest X-ray suggests:",
+                options: ["A) Pneumonia", "B) Pulmonary edema", "C) Pneumothorax", "D) Pleural effusion"],
+                correct: 1,
+                explanation: "The bat wing appearance suggests pulmonary edema with bilateral perihilar infiltrates."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A lucent line parallel to the pleural surface indicates:",
+                options: ["A) Pleural effusion", "B) Pneumothorax", "C) Pneumonia", "D) Atelectasis"],
+                correct: 1,
+                explanation: "A lucent line parallel to the pleural surface is the classic sign of pneumothorax."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'double bubble' sign is associated with:",
+                options: ["A) Pyloric stenosis", "B) Duodenal atresia", "C) Intussusception", "D) Volvulus"],
+                correct: 1,
+                explanation: "The double bubble sign is pathognomonic for duodenal atresia."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "Kerley B lines on chest X-ray indicate:",
+                options: ["A) Pneumonia", "B) Pulmonary edema", "C) Pneumothorax", "D) Pleural effusion"],
+                correct: 1,
+                explanation: "Kerley B lines are short horizontal lines at lung bases indicating pulmonary edema."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'coiled spring' sign is seen in:",
+                options: ["A) Intussusception", "B) Volvulus", "C) Appendicitis", "D) Bowel obstruction"],
+                correct: 0,
+                explanation: "The coiled spring sign is characteristic of intussusception on barium enema."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A 'ground glass' appearance in the lungs suggests:",
+                options: ["A) Pneumonia", "B) Pulmonary edema", "C) Interstitial lung disease", "D) Pleural effusion"],
+                correct: 2,
+                explanation: "Ground glass appearance suggests interstitial lung disease or early pulmonary edema."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'stepladder' pattern indicates:",
+                options: ["A) Small bowel obstruction", "B) Large bowel obstruction", "C) Paralytic ileus", "D) Volvulus"],
+                correct: 0,
+                explanation: "The stepladder pattern of dilated bowel loops indicates small bowel obstruction."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A 'sunburst' pattern in bone suggests:",
+                options: ["A) Osteomyelitis", "B) Osteosarcoma", "C) Metastasis", "D) Fracture"],
+                correct: 1,
+                explanation: "The sunburst pattern is characteristic of osteosarcoma with radiating spicules."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'rim sign' in the hip indicates:",
+                options: ["A) Fracture", "B) Avascular necrosis", "C) Arthritis", "D) Infection"],
+                correct: 1,
+                explanation: "The rim sign indicates avascular necrosis of the femoral head."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A 'target lesion' in the bowel suggests:",
+                options: ["A) Intussusception", "B) Crohn's disease", "C) Ulcerative colitis", "D) Appendicitis"],
+                correct: 0,
+                explanation: "Target lesions are characteristic of intussusception on cross-sectional imaging."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'air bronchogram' sign indicates:",
+                options: ["A) Pneumothorax", "B) Consolidation", "C) Pleural effusion", "D) Atelectasis"],
+                correct: 1,
+                explanation: "Air bronchograms indicate consolidation with air-filled bronchi visible within the opacity."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A 'scotty dog' appearance is seen in:",
+                options: ["A) Spondylolysis", "B) Spondylolisthesis", "C) Spinal stenosis", "D) Disc herniation"],
+                correct: 0,
+                explanation: "The scotty dog appearance on oblique lumbar spine views can show spondylolysis as a 'collar' on the dog."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'Mercedes Benz' sign indicates:",
+                options: ["A) Gallstones", "B) Pneumobilia", "C) Cholangitis", "D) Pancreatitis"],
+                correct: 1,
+                explanation: "The Mercedes Benz sign indicates pneumobilia with gas in the biliary tree."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A 'honeycomb' pattern in the lungs suggests:",
+                options: ["A) Acute pneumonia", "B) End-stage pulmonary fibrosis", "C) Pulmonary edema", "D) Pneumothorax"],
+                correct: 1,
+                explanation: "Honeycomb pattern indicates end-stage pulmonary fibrosis with cystic destruction."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "The 'football sign' indicates:",
+                options: ["A) Pneumoperitoneum", "B) Pneumothorax", "C) Bowel obstruction", "D) Pleural effusion"],
+                correct: 0,
+                explanation: "The football sign indicates pneumoperitoneum with the peritoneal cavity outlined by air."
+            },
+            {
+                section: "Pathology & Image Interpretation",
+                question: "A 'tree-in-bud' pattern suggests:",
+                options: ["A) Pulmonary edema", "B) Bronchopneumonia", "C) Pneumothorax", "D) Pleural effusion"],
+                correct: 1,
+                explanation: "Tree-in-bud pattern suggests bronchopneumonia or endobronchial spread of infection."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswers = new Array(questions.length).fill(null);
+        let startTime = Date.now();
+        let quizCompleted = false;
+
+        const sectionColors = {
+            "Radiographic Anatomy": "bg-blue-500",
+            "Radiation Physics & Protection": "bg-red-500", 
+            "Imaging Techniques & Positioning": "bg-green-500",
+            "Cross-sectional Imaging (CT/MRI)": "bg-purple-500",
+            "Pathology & Image Interpretation": "bg-orange-500"
+        };
+
+        const sectionNames = {
+            "Radiographic Anatomy": "Anatomy",
+            "Radiation Physics & Protection": "Physics", 
+            "Imaging Techniques & Positioning": "Techniques",
+            "Cross-sectional Imaging (CT/MRI)": "CT/MRI",
+            "Pathology & Image Interpretation": "Pathology"
+        };
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('totalQ').textContent = questions.length;
+            
+            const answeredCount = selectedAnswers.filter(answer => answer !== null).length;
+            document.getElementById('answeredCount').textContent = answeredCount;
+
+            // Update section progress
+            updateSectionProgress();
+            
+            // Update timer
+            updateTimer();
+        }
+
+        function updateSectionProgress() {
+            const sectionCounts = {
+                "Radiographic Anatomy": 0,
+                "Radiation Physics & Protection": 0,
+                "Imaging Techniques & Positioning": 0,
+                "Cross-sectional Imaging (CT/MRI)": 0,
+                "Pathology & Image Interpretation": 0
+            };
+
+            selectedAnswers.forEach((answer, index) => {
+                if (answer !== null) {
+                    sectionCounts[questions[index].section]++;
+                }
+            });
+
+            let sectionIndex = 1;
+            Object.keys(sectionCounts).forEach(section => {
+                const count = sectionCounts[section];
+                const progress = (count / 20) * 100;
+                document.getElementById(`section${sectionIndex}Progress`).style.width = progress + '%';
+                document.getElementById(`section${sectionIndex}Count`).textContent = count;
+                sectionIndex++;
+            });
+        }
+
+        function updateTimer() {
+            const elapsed = Date.now() - startTime;
+            const minutes = Math.floor(elapsed / 60000);
+            const seconds = Math.floor((elapsed % 60000) / 1000);
+            document.getElementById('timeElapsed').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function displayQuestion() {
+            const q = questions[currentQuestion];
+            
+            // Update section tag with appropriate color
+            const sectionTag = document.getElementById('sectionTag');
+            sectionTag.textContent = q.section;
+            sectionTag.className = `text-white px-4 py-2 rounded-full text-sm font-medium ${sectionColors[q.section]}`;
+            
+            document.getElementById('questionNum').textContent = currentQuestion + 1;
+            document.getElementById('questionText').textContent = q.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-indigo-300 bg-gray-50';
+                button.textContent = option;
+                button.onclick = () => selectOption(index);
+                
+                // Show previous selection if exists
+                if (selectedAnswers[currentQuestion] === index) {
+                    button.classList.add('selected');
+                    button.classList.remove('border-gray-200', 'bg-gray-50');
+                }
+                
+                optionsContainer.appendChild(button);
+            });
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Finish Quiz →';
+                nextBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                nextBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+            } else {
+                nextBtn.textContent = 'Next →';
+                nextBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                nextBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+            }
+
+            updateProgress();
+        }
+
+        function selectOption(index) {
+            selectedAnswers[currentQuestion] = index;
+            
+            const options = document.querySelectorAll('.option-btn');
+            options.forEach((btn, i) => {
+                btn.classList.remove('selected');
+                btn.classList.add('border-gray-200', 'bg-gray-50');
+                if (i === index) {
+                    btn.classList.add('selected');
+                    btn.classList.remove('border-gray-200', 'bg-gray-50');
+                }
+            });
+            
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function showQuestionGrid() {
+            const modal = document.getElementById('questionGridModal');
+            const container = document.getElementById('questionGridContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const button = document.createElement('button');
+                button.className = 'w-12 h-12 rounded-lg font-medium text-sm transition-colors';
+                button.textContent = index + 1;
+                
+                if (index === currentQuestion) {
+                    button.className += ' bg-blue-500 text-white';
+                } else if (selectedAnswers[index] !== null) {
+                    button.className += ' bg-green-500 text-white';
+                } else {
+                    button.className += ' bg-gray-300 text-gray-700 hover:bg-gray-400';
+                }
+                
+                button.onclick = () => {
+                    currentQuestion = index;
+                    displayQuestion();
+                    hideQuestionGrid();
+                };
+                
+                container.appendChild(button);
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        function hideQuestionGrid() {
+            document.getElementById('questionGridModal').classList.add('hidden');
+        }
+
+        function showResults() {
+            const endTime = Date.now();
+            const totalTime = endTime - startTime;
+            
+            let correctCount = 0;
+            const sectionScores = {
+                "Radiographic Anatomy": { correct: 0, total: 20 },
+                "Radiation Physics & Protection": { correct: 0, total: 20 },
+                "Imaging Techniques & Positioning": { correct: 0, total: 20 },
+                "Cross-sectional Imaging (CT/MRI)": { correct: 0, total: 20 },
+                "Pathology & Image Interpretation": { correct: 0, total: 20 }
+            };
+            
+            selectedAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    correctCount++;
+                    sectionScores[questions[index].section].correct++;
+                }
+            });
+
+            const wrongCount = questions.length - correctCount;
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            
+            document.getElementById('quizCard').classList.add('hidden');
+            document.getElementById('resultsPanel').classList.remove('hidden');
+            
+            document.getElementById('finalScore').textContent = `${correctCount}/${questions.length}`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = wrongCount;
+            document.getElementById('percentageScore').textContent = percentage + '%';
+            
+            // Calculate grade
+            let grade = 'F';
+            if (percentage >= 90) grade = 'A+';
+            else if (percentage >= 80) grade = 'A';
+            else if (percentage >= 70) grade = 'B';
+            else if (percentage >= 60) grade = 'C';
+            else if (percentage >= 50) grade = 'D';
+            
+            document.getElementById('gradeDisplay').textContent = grade;
+            
+            // Format time
+            const minutes = Math.floor(totalTime / 60000);
+            const seconds = Math.floor((totalTime % 60000) / 1000);
+            document.getElementById('totalTime').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            let message = '';
+            if (percentage >= 85) message = 'Outstanding! You\'re well prepared for the exam! 🌟';
+            else if (percentage >= 70) message = 'Great job! You have a solid foundation! 📚';
+            else if (percentage >= 60) message = 'Good effort! Focus on weak areas! 💪';
+            else message = 'Keep studying! Practice more questions! 📖';
+            
+            document.getElementById('scoreMessage').textContent = message;
+            
+            // Show section performance
+            showSectionPerformance(sectionScores);
+            
+            // Show detailed results
+            showDetailedResults();
+        }
+
+        function showSectionPerformance(sectionScores) {
+            const container = document.getElementById('sectionPerformance');
+            container.innerHTML = '';
+            
+            let sectionIndex = 1;
+            Object.keys(sectionScores).forEach(section => {
+                const score = sectionScores[section];
+                const percentage = Math.round((score.correct / score.total) * 100);
+                
+                const div = document.createElement('div');
+                div.className = 'text-center p-4 rounded-lg border';
+                
+                let bgClass = 'bg-red-50 border-red-200';
+                let textClass = 'text-red-600';
+                if (percentage >= 80) {
+                    bgClass = 'bg-green-50 border-green-200';
+                    textClass = 'text-green-600';
+                } else if (percentage >= 60) {
+                    bgClass = 'bg-yellow-50 border-yellow-200';
+                    textClass = 'text-yellow-600';
+                }
+                
+                div.className += ` ${bgClass}`;
+                
+                div.innerHTML = `
+                    <div class="text-2xl font-bold ${textClass}">${score.correct}/${score.total}</div>
+                    <div class="text-sm font-medium text-gray-700">${sectionNames[section]}</div>
+                    <div class="text-xs text-gray-500">${percentage}%</div>
+                `;
+                
+                container.appendChild(div);
+                sectionIndex++;
+            });
+        }
+
+        function showDetailedResults() {
+            const detailedResults = document.getElementById('detailedResults');
+            detailedResults.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const userAnswer = selectedAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                
+                const resultDiv = document.createElement('div');
+                resultDiv.className = `p-6 rounded-xl border-2 ${isCorrect ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'} result-item`;
+                
+                resultDiv.innerHTML = `
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-sm font-medium px-2 py-1 rounded ${sectionColors[q.section]} text-white">
+                                    ${sectionNames[q.section]}
+                                </span>
+                                <span class="text-sm text-gray-500">Question ${index + 1}</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-3">${q.question}</h3>
+                        </div>
+                        <div class="ml-4">
+                            ${isCorrect ? 
+                                '<div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">✓</div>' : 
+                                '<div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">✗</div>'
+                            }
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        ${q.options.map((option, optIndex) => {
+                            let classes = 'p-3 rounded-lg border ';
+                            if (optIndex === q.correct) {
+                                classes += 'border-green-500 bg-green-100 text-green-800 font-medium';
+                            } else if (optIndex === userAnswer && userAnswer !== q.correct) {
+                                classes += 'border-red-500 bg-red-100 text-red-800';
+                            } else {
+                                classes += 'border-gray-200 bg-gray-50 text-gray-700';
+                            }
+                            
+                            return `<div class="${classes}">
+                                ${option} ${optIndex === q.correct ? '(Correct Answer)' : ''} ${optIndex === userAnswer && userAnswer !== q.correct ? '(Your Answer)' : ''}
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-blue-800 mb-2">💡 Explanation:</h4>
+                        <p class="text-blue-700">${q.explanation}</p>
+                    </div>
+                `;
+                
+                detailedResults.appendChild(resultDiv);
+            });
+        }
+
+        function showWrongAnswers() {
+            const resultItems = document.querySelectorAll('.result-item');
+            resultItems.forEach((item, index) => {
+                const userAnswer = selectedAnswers[index];
+                const isCorrect = userAnswer === questions[index].correct;
+                if (isCorrect) {
+                    item.style.display = 'none';
+                } else {
+                    item.style.display = 'block';
+                }
+            });
+        }
+
+        function showAllAnswers() {
+            const resultItems = document.querySelectorAll('.result-item');
+            resultItems.forEach(item => {
+                item.style.display = 'block';
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            selectedAnswers = new Array(questions.length).fill(null);
+            startTime = Date.now();
+            quizCompleted = false;
+            
+            document.getElementById('resultsPanel').classList.add('hidden');
+            document.getElementById('quizCard').classList.remove('hidden');
+            
+            displayQuestion();
+        }
+
+        function downloadResults() {
+            let correctCount = 0;
+            const sectionScores = {
+                "Radiographic Anatomy": { correct: 0, total: 20 },
+                "Radiation Physics & Protection": { correct: 0, total: 20 },
+                "Imaging Techniques & Positioning": { correct: 0, total: 20 },
+                "Cross-sectional Imaging (CT/MRI)": { correct: 0, total: 20 },
+                "Pathology & Image Interpretation": { correct: 0, total: 20 }
+            };
+            
+            selectedAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    correctCount++;
+                    sectionScores[questions[index].section].correct++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            
+            let content = `RADIOLOGY EXAM PREP - QUIZ RESULTS\n`;
+            content += `=====================================\n\n`;
+            content += `Overall Score: ${correctCount}/${questions.length} (${percentage}%)\n`;
+            content += `Time Taken: ${document.getElementById('totalTime').textContent}\n\n`;
+            content += `SECTION-WISE PERFORMANCE:\n`;
+            content += `-------------------------\n`;
+            
+            Object.keys(sectionScores).forEach(section => {
+                const score = sectionScores[section];
+                const sectionPercentage = Math.round((score.correct / score.total) * 100);
+                content += `${section}: ${score.correct}/${score.total} (${sectionPercentage}%)\n`;
+            });
+            
+            content += `\nDETAILED REVIEW:\n`;
+            content += `================\n\n`;
+            
+            questions.forEach((q, index) => {
+                const userAnswer = selectedAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                
+                content += `Q${index + 1}. [${q.section}] ${q.question}\n`;
+                content += `Your Answer: ${q.options[userAnswer] || 'Not Answered'}\n`;
+                content += `Correct Answer: ${q.options[q.correct]}\n`;
+                content += `Result: ${isCorrect ? 'CORRECT ✓' : 'WRONG ✗'}\n`;
+                content += `Explanation: ${q.explanation}\n\n`;
+            });
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Radiology_Quiz_Results_${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Initialize quiz
+        displayQuestion();
+        
+        // Update timer every second
+        setInterval(updateTimer, 1000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96f171f1a17b7f46',t:'MTc1NTE4NDkyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
